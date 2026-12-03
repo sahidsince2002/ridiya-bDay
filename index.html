@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ridiya's Birthday Surprise</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
+<style>
+/* layout: one centred scene at a time over a night sky */
+:root{--bg:#171338;--panel:#251f52;--fg:#fff6e9;--gold:#ffc857;--rose:#ff7aa2;--mint:#8ee3c8;color-scheme:dark}
+body{background:radial-gradient(circle at 50% 0,var(--panel),var(--bg) 70%) var(--bg);color:var(--fg);font:17px/1.6 Nunito,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;text-align:center}
+main{width:100%;max-width:440px;box-sizing:border-box;padding:32px 20px}
+[hidden]{display:none!important}
+section{display:grid;gap:18px;justify-items:center}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:2.5rem;color:var(--gold)} h2{font-size:1.8rem} p{margin:0}
+button{font:700 1rem Nunito,system-ui,sans-serif;cursor:pointer;border:0;color:var(--bg);background:var(--gold);padding:13px 26px;border-radius:99px}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#gift{background:none;padding:0;width:170px;height:170px;position:relative;animation:bob 2s ease-in-out infinite}
+#gift i{position:absolute;background:var(--rose);left:15px;right:15px;bottom:5px;height:105px;border-radius:6px}
+#gift i+i{left:5px;right:5px;bottom:105px;height:34px;filter:brightness(1.12)}
+#gift b{position:absolute;left:73px;width:24px;top:31px;bottom:5px;background:var(--gold)}
+#gift b+b{left:42px;width:86px;top:7px;bottom:auto;height:24px;border-radius:50%;background:none;border:8px solid var(--gold);box-sizing:border-box;height:30px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+#glass{position:relative;width:150px;height:210px;margin-top:62px;border:4px solid var(--fg);border-top:0;border-radius:6px 6px 34px 34px;box-sizing:border-box}
+#fill{position:absolute;inset:auto 0 0;height:0;border-radius:0 0 29px 29px;background:#8a5236;transition:height .9s,background-color .9s}
+.cube{position:absolute;width:36px;height:36px;border-radius:8px;background:#d9f4ffaa;border:2px solid #fff;animation:drop .5s ease-in backwards;z-index:1}
+@keyframes drop{from{transform:translateY(-190px) rotate(-90deg);opacity:0}}
+#straw{position:absolute;left:92px;top:-58px;width:14px;height:240px;border-radius:7px;transform:rotate(11deg);background:repeating-linear-gradient(45deg,var(--rose) 0 9px,var(--fg) 9px 18px);animation:drop .5s backwards;z-index:2}
+#tag{position:absolute;left:18px;right:18px;top:78px;padding:6px 0;background:var(--fg);color:var(--bg);font:800 1.5rem "Baloo 2",system-ui,sans-serif;border-radius:8px;transform:rotate(-5deg);animation:pop .5s backwards;z-index:3}
+@keyframes pop{from{transform:scale(0)}}
+#cake{display:grid;justify-items:center;width:240px}
+#candles{display:flex;gap:30px;align-items:flex-end}
+.candle{background:none;padding:0 6px;width:26px;height:90px;position:relative;border-radius:0}
+.candle::after{content:"";position:absolute;bottom:0;left:8px;width:10px;height:52px;background:repeating-linear-gradient(45deg,var(--mint) 0 6px,var(--fg) 6px 12px)}
+.candle::before{content:"";position:absolute;bottom:56px;left:4px;width:18px;height:28px;background:var(--gold);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;box-shadow:0 0 22px 7px #ffc85788;animation:flick .4s infinite alternate}
+.candle.out::before{display:none}
+@keyframes flick{to{transform:scale(.9,1.08)}}
+.tier{height:62px;background:var(--rose);border-top:16px solid var(--fg);border-radius:12px 12px 4px 4px;width:180px}
+.tier+.tier{width:240px;filter:brightness(.9)}
+.note{background:var(--fg);color:var(--bg);padding:24px;border-radius:6px 26px 6px 26px;text-align:left;display:grid;gap:12px;transform:rotate(-1deg)}
+.bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.bit{display:none}}
+</style>
+<main>
+<section id="s1">
+  <h2>Ridiya, something is waiting for you</h2>
+  <button id="gift" aria-label="Open the gift"><i></i><i></i><b></b><b></b></button>
+  <p>Tap the gift to open it.</p>
+</section>
+<section id="s2" hidden>
+  <h2>First, your iced coffee</h2>
+  <p id="say" aria-live="polite"></p>
+  <div id="glass"></div>
+  <button id="add"></button>
+</section>
+<section id="s3" hidden>
+  <h1>Happy Birthday, Ridiya!</h1>
+  <p id="hint">Make a wish, then tap each candle to blow it out.</p>
+  <div id="cake"><div id="candles"></div><div class="tier"></div><div class="tier"></div></div>
+  <button id="next" hidden>One last thing</button>
+</section>
+<section id="s4" hidden>
+  <h2>A little note</h2>
+  <div class="note">
+   
+<p>Hi Ridiya,</p>
+
+<p>We've only just started getting to know each other, but I already have a few little things about you that I find myself remembering.</p>
+
+<p>I still remember our first date. Honestly, it was such a good one. I've been on quite a few dates before, but there's something about how naturally comfortable you were with me that made that one different. You didn't hesitate to sit beside me, you made yourself feel at home, and somehow that made me feel even more comfortable around you. I guess that's a rare kind of ease, and I really liked that about you.</p>
+
+<p>Then there are the little things I've started associating with you. Your little iced coffee that you seem to love ordering, those pretty eyes through which you look at the world, and the way you're almost always up for my spontaneous plans. I don't think I've heard you say no to an outing yet, and honestly, I hope that doesn't change anytime soon.</p>
+
+<p>I like how easy it feels to make plans with you, how a simple outing can turn into a lovely memory, and how there's always something new to look forward to. Maybe it's the conversations, maybe it's the unplanned moments, or maybe it's just the company.</p>
+
+<p>I know we're still at the beginning of getting to know each other, but I'm genuinely glad our paths crossed. I hope this year brings you all the happiness, adventures, little surprises and beautiful moments you deserve. And hopefully, a few more iced coffees and spontaneous plans together too.</p>
+
+<p>Keep smiling, keep being your lovely self, and never lose that effortless charm of yours.</p>
+
+<p>Happy Birthday, Ridiya! ❤️<br><br>Sahid</p>
+  </div>
+  <button id="again">Replay the surprise</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(n){for(let i=1;i<=4;i++)$('s'+i).hidden=i!==n;scrollTo(0,0)}
+function party(){const c=['--gold','--rose','--mint','--fg'];for(let i=0;i<90;i++){const e=document.createElement('span');e.className='bit';e.style.cssText=`left:${Math.random()*98}%;background:var(${c[i%4]});animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s`;document.body.append(e);setTimeout(()=>e.remove(),5500)}}
+let ac;
+function tone(f,t,d){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}
+function song(){const n=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2]];let t=0;for(const[f,l]of n){tone(f,t,l*.45);t+=l*.42}}
+const steps=[['An empty glass. Let\'s fix that.','Drop in the ice'],['Nice and chilly.','Pour the coffee'],['Strong. Very strong.','Add some milk'],['Looking good.','Pop in a straw'],['Wait, whose order is this?','Add the name tag'],['One iced coffee for the birthday girl!','Now for the cake']];
+let step;
+function part(id,cls,css){const e=document.createElement('div');if(id)e.id=id;if(cls)e.className=cls;if(css)e.style.cssText=css;$('glass').append(e);return e}
+function say(){$('say').textContent=steps[step][0];$('add').textContent=steps[step][1]}
+function coffee(){step=0;$('glass').innerHTML='';part('fill');say()}
+$('add').onclick=()=>{if($('add').disabled)return;const f=$('fill');
+ if(step===0)[[16,12],[78,20],[46,50]].forEach(([x,y],i)=>part('','cube',`left:${x}px;bottom:${y}px;rotate:${i*17-14}deg;animation-delay:${i*.15}s`));
+ if(step===1)f.style.height='62%';
+ if(step===2){f.style.height='82%';f.style.backgroundColor='#c89269'}
+ if(step===3)part('straw');
+ if(step===4){part('tag').textContent='Ridiya \u2665';party()}
+ if(step===5){show(3);cake();party();song();return}
+ tone(420+step*90,0,.35);step++;say();$('add').disabled=true;setTimeout(()=>$('add').disabled=false,600)};
+function cake(){const box=$('candles');box.innerHTML='';let lit=3;$('next').hidden=true;$('hint').textContent='Make a wish, then tap each candle to blow it out.';
+ for(let i=0;i<3;i++){const b=document.createElement('button');b.className='candle';b.setAttribute('aria-label','Blow out candle '+(i+1));b.onclick=()=>{if(b.classList.contains('out'))return;b.classList.add('out');tone(300,0,.2);if(!--lit){$('hint').textContent='Your wish is on its way.';$('next').hidden=false;party()}};box.append(b)}}
+$('gift').onclick=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}party();coffee();show(2)};
+$('next').onclick=()=>show(4);
+$('again').onclick=()=>show(1);
+</script>
+
+</body></html>
